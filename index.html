@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta
+      name="description"
+      content="A simple bookmarks manager to save and organize your favorite websites."
+    />
+    <title>Bookmarks Manager</title>
+    <link rel="icon" type="image/png" href="imag/icon.png" />
+
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <div class="container py-5 text-white">
+      <h1 class="text-center mb-4">
+        <i class="fa-regular fa-bookmark fs-1"></i>Bookmarks Manager<i
+          class="fa-regular fa-bookmark fs-1"
+        ></i>
+      </h1>
+
+      <!-- Search -->
+      <div class="mb-3 search-box">
+        <input
+          type="text"
+          id="searchInput"
+          class="form-control"
+          placeholder=" Search bookmarks..."
+        />
+        <i class="fa-solid fa-magnifying-glass fa-beat-fade"></i>
+      </div>
+
+      <!-- Form -->
+      <form
+        id="bookmarkForm"
+        class="card card-body shadow-sm mb-4 bg-dark text-light"
+      >
+        <div class="mb-3">
+          <label for="siteName" class="form-label">Site Name</label>
+          <input
+            type="text"
+            id="siteName"
+            class="form-control"
+            placeholder="Enter site name"
+            required
+          />
+          <div
+            id="nameError"
+            class="text-danger small mt-1"
+            style="display: none"
+          >
+            Site name must be at least 3 characters
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="siteUrl" class="form-label">Site URL</label>
+          <input
+            type="text"
+            id="siteUrl"
+            class="form-control"
+            placeholder="https://example.com"
+            required
+          />
+          <div
+            id="urlError"
+            class="text-danger small mt-1"
+            style="display: none"
+          >
+            Please enter a valid URL (must start with http or https)
+          </div>
+          <div
+            id="duplicateError"
+            class="text-danger small mt-1"
+            style="display: none"
+          >
+            This URL is already saved!
+          </div>
+        </div>
+
+        <button type="submit" id="addBtn" class="btn btn-primary" disabled>
+          Add
+        </button>
+      </form>
+
+      <!-- Bookmarks list -->
+      <div id="bookmarksList" class="row g-3"></div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
